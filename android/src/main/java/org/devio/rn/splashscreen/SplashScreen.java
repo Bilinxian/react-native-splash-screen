@@ -24,7 +24,7 @@ public class SplashScreen {
      */
     public static void show(final Activity activity, final int themeResId, final boolean fullScreen) {
         if (activity == null) return;
-        mActivity = new WeakReference<>(activity);
+        mActivity = new WeakReference<Activity>(activity);
         activity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -78,8 +78,11 @@ public class SplashScreen {
             @Override
             public void run() {
                 if (mSplashDialog != null && mSplashDialog.isShowing()) {
+                    boolean isDestroyed = false;
 
-                    boolean isDestroyed = _activity.isDestroyed();
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+                        isDestroyed = _activity.isDestroyed();
+                    }
 
                     if (!_activity.isFinishing() && !isDestroyed) {
                         mSplashDialog.dismiss();

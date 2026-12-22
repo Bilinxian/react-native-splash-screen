@@ -11,15 +11,23 @@ import com.facebook.react.bridge.ReactApplicationContext;
  * Email:crazycodeboy@gmail.com
  */
 public class SplashScreenModule extends NativeSplashScreenSpec {
-    private final ReactApplicationContext reactApplicationContext;
-
     public SplashScreenModule(ReactApplicationContext reactContext) {
         super(reactContext);
-        this.reactApplicationContext = reactContext;
     }
 
+    /**
+     * 打开启动屏
+     */
+    @Override
+    public void show() {
+        SplashScreen.show(getCurrentActivity());
+    }
+
+    /**
+     * 关闭启动屏
+     */
     @Override
     public void hide() {
-        SplashScreen.hide(reactApplicationContext.getCurrentActivity());
+        SplashScreen.hide(getCurrentActivity());
     }
 }

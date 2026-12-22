@@ -9,8 +9,10 @@ Pod::Spec.new do |s|
   s.author       = 'crazycodeboy'
   s.homepage     = package["homepage"]
   s.license      = package["license"]
-  s.platform     = :ios, "7.0"
+  s.platform     = :ios, "15.1"
   s.source       = { :git => "https://github.com/crazycodeboy/react-native-splash-screen", :tag => "v#{s.version}" }
-  s.source_files  = "ios/*.{h,m}"
-  s.dependency "React-Core"
+  s.source_files  = "ios/*.{h,m,mm}"
+
+  # 新架构：拉取 React-Codegen / RCT-Folly 等依赖，并生成 RNSplashScreenSpec
+  install_modules_dependencies(s)
 end

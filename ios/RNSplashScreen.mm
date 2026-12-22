@@ -9,10 +9,15 @@
 
 #import "RNSplashScreen.h"
 #import <React/RCTBridge.h>
+#import <RNSplashScreenSpec/RNSplashScreenSpec.h>
 
 static bool waiting = true;
 static bool addedJsLoadErrorObserver = false;
 static UIView* loadingView = nil;
+
+// Spec 头文件为 ObjC++，只在 .mm 中声明遵循，避免 RNSplashScreen.h 被纯 ObjC / Swift 引用时编译失败
+@interface RNSplashScreen () <NativeSplashScreenSpec>
+@end
 
 @implementation RNSplashScreen
 - (dispatch_queue_t)methodQueue{
@@ -62,12 +67,18 @@ RCT_EXPORT_MODULE(SplashScreen)
     [RNSplashScreen hide];
 }
 
-RCT_EXPORT_METHOD(hide) {
+- (void)hide {
     [RNSplashScreen hide];
 }
 
-RCT_EXPORT_METHOD(show) {
+- (void)show {
     [RNSplashScreen show];
+}
+
+- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
+    (const facebook::react::ObjCTurboModule::InitParams &)params
+{
+    return std::make_shared<facebook::react::NativeSplashScreenSpecJSI>(params);
 }
 
 @end

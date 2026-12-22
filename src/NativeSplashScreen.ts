@@ -1,8 +1,16 @@
-import type {TurboModule} from 'react-native/Libraries/TurboModule/RCTExport';
+import type {TurboModule} from 'react-native';
 import {TurboModuleRegistry} from 'react-native';
 
 export interface Spec extends TurboModule {
+  /**
+   * 打开启动屏
+   */
+  show(): void;
+
+  /**
+   * 关闭启动屏
+   */
   hide(): void;
 }
 
-export default TurboModuleRegistry.getEnforcing<Spec>('RCTSplashScreen') as Spec;
+export default TurboModuleRegistry.getEnforcing<Spec>('SplashScreen');

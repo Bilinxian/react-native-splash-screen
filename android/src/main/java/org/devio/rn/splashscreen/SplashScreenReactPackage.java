@@ -22,32 +22,29 @@ import java.util.Map;
  */
 public class SplashScreenReactPackage extends BaseReactPackage {
 
+    @Nullable
+    @Override
+    public NativeModule getModule(@NonNull String name, @NonNull ReactApplicationContext reactContext) {
+        if (SplashScreenModule.NAME.equals(name)) {
+            return new SplashScreenModule(reactContext);
+        }
+        return null;
+    }
+
     @NonNull
     @Override
     public ReactModuleInfoProvider getReactModuleInfoProvider() {
         return () -> {
-            final Map<String, ReactModuleInfo> moduleInfo = new HashMap<>();
-            boolean isTurboModule = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED;
-            moduleInfo.put(
+            Map<String, ReactModuleInfo> map = new HashMap<>();
+            map.put(SplashScreenModule.NAME, new ReactModuleInfo(
                     SplashScreenModule.NAME,
-                    new ReactModuleInfo(
-                            SplashScreenModule.NAME,
-                            SplashScreenModule.NAME,
-                            false, // canOverrideExistingModule
-                            false, // needsEagerInit
-                            false, // isCxxModule
-                            isTurboModule // isTurboModule
-                    ));
-            return moduleInfo;
+                    SplashScreenModule.NAME,
+                    false, // canOverrideExistingModule
+                    false, // needsEagerInit
+                    false, // isCxxModule
+                    true   // isTurboModule
+            ));
+            return map;
         };
-    }
-
-    @Nullable
-    @Override
-    public NativeModule getModule(@NonNull String name, @NonNull ReactApplicationContext reactApplicationContext) {
-        if (name.equals(SplashScreenModule.NAME)) {
-            return new SplashScreenModule(reactApplicationContext);
-        }
-        return null;
     }
 }
